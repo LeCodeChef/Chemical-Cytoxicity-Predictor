@@ -16,17 +16,20 @@ uv.lock
 .ipynb_checkpoints/
 
 # Data is fetched, never committed. chemtox/dataset.py is the authoritative
-# record of how to reproduce it.
+# record of how to reproduce it, and creates these directories on first run.
+#   data/raw/        untouched downloads
+#   data/processed/  the standardized Parquet table
 data/
-!data/raw/.gitkeep
-!data/processed/.gitkeep
 
 # Figures are regenerable from the committed metrics files.
 reports/figures/
-!reports/figures/.gitkeep
 
 # Serialized estimators.
 models/
-!models/.gitkeep
 
-# reports/metrics/*.json IS committed. That is the reproducibility record.
+# Note: reports/metrics/*.json IS committed. That is the reproducibility
+# record, and it is small and diffable.
+#
+# These directories are deliberately absent from the repo rather than held
+# open with a .gitkeep: git does not descend into an excluded directory, so a
+# "!data/raw/.gitkeep" negation here would never fire. The code creates them.
