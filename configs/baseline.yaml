@@ -1,0 +1,53 @@
+# Baseline experiment. One file per experiment; cli.py loads one into a Config.
+# Every value here is recorded in the run's metrics file, so a committed result
+# can be traced back to the config that produced it.
+
+run_name: baseline
+
+# "classification" (active/inactive against a threshold) or
+# "regression" (predict a continuous potency, e.g. pIC50).
+# metrics.py, the estimator, and the plots all dispatch on this.
+task: classification
+
+dataset:
+  source: tox21            # tox21 | chembl | local
+  # For source: chembl, the assay or cell line to pull. Unused for tox21.
+  target_id: null
+  # For task: classification against a continuous source, the activity cutoff.
+  # In pIC50 units (pIC50 = -log10(IC50 in M)), so 5.0 is IC50 = 10 uM.
+  activity_threshold: 5.0
+  # Rows with censored values ("> 100 uM" etc). "drop" is the honest default
+  # for regression; "as_inactive" is defensible for classification only.
+  censored: drop
+  raw_dir: data/raw
+  processed_path: data/processed/dataset.parquet
+
+featurizer:
+  kind: morgan             # morgan | descriptors | morgan+descriptors
+  radius: 2
+  n_bits: 2048
+
+split:
+  kind: scaffold           # scaffold | random | stratified_scaffold
+  frac_train: 0.8
+  frac_valid: 0.0
+  frac_test: 0.2
+
+model:
+  kind: random_forest      # random_forest | logistic | gradient_boosting
+  params:
+    n_estimators: 500
+    n_jobs: -1
+
+# Scaffold-split scores move several points between seeds. One number from one
+# seed is not a result; evaluate.py loops these and reports mean and spread.
+seeds: [0, 1, 2, 3, 4]
+
+applicability_domain:
+  kind: tanimoto_nn        # tanimoto_nn | none
+  threshold: 0.3
+
+output:
+  metrics_dir: reports/metrics
+  figures_dir: reports/figures
+  models_dir: models
