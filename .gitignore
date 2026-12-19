@@ -1,0 +1,32 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Misc
+.env
+uv.lock
+.DS_Store
+.ipynb_checkpoints/
+
+# Data is fetched, never committed. chemtox/dataset.py is the authoritative
+# record of how to reproduce it.
+data/
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Figures are regenerable from the committed metrics files.
+reports/figures/
+!reports/figures/.gitkeep
+
+# Serialized estimators.
+models/
+!models/.gitkeep
+
+# reports/metrics/*.json IS committed. That is the reproducibility record.
